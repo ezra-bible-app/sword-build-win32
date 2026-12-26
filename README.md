@@ -21,6 +21,11 @@ The following libraries are automatically built with every push on this repo:
 
 Furthermore, when a release is created, binaries are automatically uploaded as release artifacts.
 
+The build and release workflows use SWORD commit
+`c41d2fd103cf56fa9cc277318b776c56c4232041`, which includes the installer
+home-directory isolation fix. The SWORD submodule and the revisions in
+`build_all.bat` and `.github/workflows/build.yml` must be updated together.
+
 ## Linking against sword.dll
 
 ### Definition SWUSINGDLL

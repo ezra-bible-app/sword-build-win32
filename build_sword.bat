@@ -1,6 +1,7 @@
 REM *** SWORD ***
 
-git --git-dir=sword/.git checkout %1
+git -C sword checkout --detach %1
+if errorlevel 1 exit /b 1
 
 mkdir build
 del /s /f /q build\sword
@@ -28,8 +29,12 @@ cmake -B build\sword -G "Visual Studio %VS%" -A Win32 ^
       -DCMAKE_DISABLE_FIND_PACKAGE_ICU=TRUE ^
       -DCMAKE_BUILD_TYPE=Release ^
       sword
+if errorlevel 1 exit /b 1
 
 devenv build\sword\libsword.sln /Build Release /Project sword
+if errorlevel 1 exit /b 1
 dir build\sword\Release\
 copy build\sword\Release\sword.dll %2\
+if errorlevel 1 exit /b 1
 copy build\sword\Release\sword.lib %2\
+if errorlevel 1 exit /b 1
