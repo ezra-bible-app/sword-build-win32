@@ -34,7 +34,7 @@ jobs:
         - name: Build curl
           run: powershell .\build_curl.bat curl-7_68_0 dist\lib
         - name: Build sword
-          run: powershell .\build_sword.bat c41d2fd103cf56fa9cc277318b776c56c4232041 dist\lib
+          run: powershell .\build_sword.bat cc09a6185e17c3cb10de804a65e46e7c15e75473 dist\lib
         - name: Copy sword headers
           shell: cmd
           run: |
